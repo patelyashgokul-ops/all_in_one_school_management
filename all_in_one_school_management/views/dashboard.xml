@@ -1,0 +1,11 @@
+<odoo>
+  <record id="action_dashboard" model="ir.actions.client">
+    <field name="name">Dashboard</field>
+    <field name="tag">all_in_one_school_management.dashboard</field>
+    <field name="target">main</field>
+    <field name="path">school-dashboard</field>
+  </record>
+  <menuitem id="menu_dashboard" name="Dashboard" parent="all_in_one_school_management.menu_school"
+            groups="all_in_one_school_management.group_manager,all_in_one_school_management.group_principal"
+            action="action_dashboard" sequence="1"/>
+</odoo>

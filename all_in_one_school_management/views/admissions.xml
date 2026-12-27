@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_application_list" model="ir.ui.view">
+        <field name="name">school.application.list</field>
+        <field name="model">school.application</field>
+        <field name="arch" type="xml">
+            <list delete="0" decoration-muted="state in ['withdrawn','rejected']">
+                <field name="number"/>
+                <field name="applicant_name"/>
+                <field name="guardian_partner_id"/>
+                <field name="target_section_id"/>
+                <field name="start_date"/>
+                <field name="verified_by"/>
+                <field name="approved_by"/>
+                <field name="state" widget="badge" decoration-info="state=='verified'" decoration-success="state in ['approved','enrolled']" decoration-warning="state=='waitlisted'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_application_form" model="ir.ui.view">
+        <field name="name">school.application.form</field>
+        <field name="model">school.application</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_verify" type="object" string="Verify documents" groups="all_in_one_school_management.group_registrar" invisible="state!='draft'" class="btn-primary"/>
+                    <button name="action_approve" type="object" string="Approve" groups="all_in_one_school_management.group_principal" invisible="state!='verified'" class="btn-primary"/>
+                    <button name="action_confirm" type="object" string="Confirm admission" groups="all_in_one_school_management.group_registrar" invisible="state not in ['approved','waitlisted']" class="btn-primary"/>
+                    <button name="action_return" type="object" string="Return to draft" groups="all_in_one_school_management.group_principal" invisible="state not in ['verified','approved','waitlisted']"/>
+                    <button name="action_reject" type="object" string="Reject" groups="all_in_one_school_management.group_principal" invisible="state not in ['verified','approved','waitlisted']"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" groups="all_in_one_school_management.group_registrar" invisible="state not in ['draft','verified','approved','waitlisted']"/>
+                    <button name="action_view_enrollment" string="View enrollment" type="object" class="btn-primary" invisible="state!='enrolled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,approved,enrolled"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state!='waitlisted'">Section full. Confirm again when a seat becomes available, or return to draft to change section.</div>
+                    <div class="oe_title">
+                        <h3>
+                            <field name="number"/>
+                        </h3>
+                        <h1>
+                            <field name="applicant_name" placeholder="Student name" readonly="state!='draft'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="existing_student_id" readonly="state!='draft'"/>
+                            <field name="birth_date" readonly="state!='draft'"/>
+                            <field name="guardian_partner_id" readonly="state!='draft'"/>
+                            <field name="billing_partner_id" readonly="state!='draft'"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="target_section_id" readonly="state!='draft'" domain="[('year_id.state','!=','closed')]"/>
+                            <field name="start_date" readonly="state!='draft'"/>
+                            <field name="requested_roll" readonly="state!='draft'"/>
+                            <field name="enrollment_id" invisible="not enrollment_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="identity_review" readonly="state!='draft'" invisible="existing_student_id or (state!='draft' and not identity_review)" placeholder="Only for a confirmed name and birth date match with a different child"/>
+                        <field name="reason" invisible="state in ['enrolled','withdrawn','rejected']"/>
+                    </group>
+                    <notebook>
+                        <page string="Documents">
+                            <field name="document_ids" readonly="state!='draft'">
+                                <list editable="bottom">
+                                    <field name="kind_id"/>
+                                    <field name="filename" column_invisible="True" force_save="1"/>
+                                    <field name="file_data" filename="filename"/>
+                                    <field name="verification_state"/>
+                                    <field name="checked_by"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Decision history">
+                            <group>
+                                <field name="verified_by"/>
+                                <field name="approved_by"/>
+                            </group>
+                            <field name="decision_ids">
+                                <list>
+                                    <field name="decided_at"/>
+                                    <field name="actor_id"/>
+                                    <field name="action"/>
+                                    <field name="previous_state"/>
+                                    <field name="new_state"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_application_search" model="ir.ui.view">
+        <field name="name">school.application.search</field>
+        <field name="model">school.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/>
+                <field name="applicant_name"/>
+                <field name="guardian_partner_id"/>
+                <field name="year_id"/>
+                <field name="grade_id"/>
+                <field name="target_section_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="to_approve" string="Awaiting approval" domain="[('state','=','verified')]"/>
+                <filter name="waitlist" string="Waiting list" domain="[('state','=','waitlisted')]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="by_year_id" string="Year" context="{'group_by':'year_id'}"/>
+                    <filter name="by_target_section_id" string="Section" context="{'group_by':'target_section_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_application" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">school.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an admission application. A second staff member must approve it.</p>
+        </field>
+    </record>
+</odoo>

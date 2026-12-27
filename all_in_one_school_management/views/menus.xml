@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <menuitem id="menu_school" name="School" sequence="35" web_icon="all_in_one_school_management,static/description/icon.png" groups="group_registrar,group_principal,group_teacher,group_transport,group_billing"/>
+    <menuitem id="menu_students" parent="menu_school" name="Students" sequence="10"/>
+    <menuitem id="menu_setup" parent="menu_school" name="Configuration" sequence="50" groups="group_manager"/>
+    <menuitem id="menu_application" parent="menu_students" action="action_application" sequence="5"/>
+    <menuitem id="menu_student" parent="menu_students" action="action_student" sequence="10"/>
+    <menuitem id="menu_guardian_link" parent="menu_students" action="action_guardian_link" sequence="15"/>
+    <menuitem id="menu_enrollment" parent="menu_students" action="action_enrollment" sequence="20"/>
+    <menuitem id="menu_decision" parent="menu_students" action="action_decision" sequence="25"/>
+    <menuitem id="menu_year" parent="menu_setup" action="action_year" sequence="30"/>
+    <menuitem id="menu_grade" parent="menu_setup" action="action_grade" sequence="35"/>
+    <menuitem id="menu_section" parent="menu_setup" action="action_section" sequence="40"/>
+    <menuitem id="menu_document_kind" parent="menu_setup" action="action_document_kind" sequence="45"/>
+</odoo>

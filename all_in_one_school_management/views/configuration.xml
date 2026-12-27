@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_year_list" model="ir.ui.view">
+        <field name="name">school.year.list</field>
+        <field name="model">school.year</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state" widget="badge" decoration-success="state=='open'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_year_form" model="ir.ui.view">
+        <field name="name">school.year.form</field>
+        <field name="model">school.year</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="state"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="required_kind_ids" widget="many2many_tags" readonly="state=='closed'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_year" model="ir.actions.act_window">
+        <field name="name">Academic years</field>
+        <field name="res_model">school.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an academic year before creating sections.</p>
+        </field>
+    </record>
+    <record id="view_grade_list" model="ir.ui.view">
+        <field name="name">school.grade.list</field>
+        <field name="model">school.grade</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="next_grade_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_grade_form" model="ir.ui.view">
+        <field name="name">school.grade.form</field>
+        <field name="model">school.grade</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="next_grade_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_grade" model="ir.actions.act_window">
+        <field name="name">Grades</field>
+        <field name="res_model">school.grade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_document_kind_list" model="ir.ui.view">
+        <field name="name">school.document.kind.list</field>
+        <field name="model">school.document.kind</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_document_kind_form" model="ir.ui.view">
+        <field name="name">school.document.kind.form</field>
+        <field name="model">school.document.kind</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_document_kind" model="ir.actions.act_window">
+        <field name="name">Document types</field>
+        <field name="res_model">school.document.kind</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_section_list" model="ir.ui.view">
+        <field name="name">school.section.list</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="seats_available == 0">
+                <field name="year_id"/>
+                <field name="grade_id"/>
+                <field name="name"/>
+                <field name="capacity"/>
+                <field name="seats_available"/>
+                <field name="teacher_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_section_form" model="ir.ui.view">
+        <field name="name">school.section.form</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="year_id" readonly="id"/>
+                            <field name="grade_id" readonly="id"/>
+                            <field name="name" readonly="id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="seats_available"/>
+                            <field name="teacher_id"/>
+                        </group>
+                    </group>
+                    <separator string="Current and historical placements"/>
+                    <field name="placement_ids" nolabel="1">
+                        <list>
+                            <field name="student_id"/>
+                            <field name="roll_no"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_section_search" model="ir.ui.view">
+        <field name="name">school.section.search</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="grade_id"/>
+                <field name="year_id"/>
+                <field name="teacher_id"/>
+                <group>
+                    <filter name="by_grade_id" string="Grade" context="{'group_by':'grade_id'}"/>
+                    <filter name="by_year_id" string="Year" context="{'group_by':'year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_section" model="ir.actions.act_window">
+        <field name="name">Class sections</field>
+        <field name="res_model">school.section</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

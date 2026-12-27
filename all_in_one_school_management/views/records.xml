@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="view_transfer_form" model="ir.ui.view">
+        <field name="name">school.transfer.form</field>
+        <field name="model">school.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Transfer section">
+                <group>
+                    <field name="enrollment_id"/>
+                    <field name="year_id" invisible="1"/>
+                    <field name="grade_id" invisible="1"/>
+                    <field name="section_id" domain="[('year_id','=',year_id),('grade_id','=',grade_id)]" options="{'no_create':True}"/>
+                    <field name="date_from"/>
+                    <field name="roll_no"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" class="btn-primary" string="Transfer"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="admission_no"/>
+                <field name="name"/>
+                <field name="birth_date"/>
+                <field name="guardian_ids" widget="many2many_tags"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <h3>
+                            <field name="admission_no"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <field name="birth_date"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <notebook>
+                        <page string="Enrollment history">
+                            <field name="enrollment_ids">
+                                <list>
+                                    <field name="year_id"/>
+                                    <field name="grade_id"/>
+                                    <field name="section_id"/>
+                                    <field name="roll_no"/>
+                                    <field name="state"/>
+                                    <field name="billing_partner_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Section history">
+                            <field name="placement_ids">
+                                <list>
+                                    <field name="year_id"/>
+                                    <field name="section_id"/>
+                                    <field name="roll_no"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Guardians">
+                            <field name="guardian_ids">
+                                <list>
+                                    <field name="partner_id"/>
+                                    <field name="relationship"/>
+                                    <field name="valid_from"/>
+                                    <field name="valid_to"/>
+                                    <field name="academic_access"/>
+                                    <field name="financial_access"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Student or admission number" filter_domain="['|',('name','ilike',self),('admission_no','ilike',self)]"/>
+                <field name="guardian_ids" string="Guardian" filter_domain="[('guardian_ids.partner_id.name','ilike',self)]"/>
+                <field name="enrollment_ids" string="Academic year" filter_domain="[('enrollment_ids.year_id.name','ilike',self)]"/>
+                <field name="admission_no"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Confirm a verified and approved application to create a student.</p>
+        </field>
+    </record>
+    <record id="view_guardian_link_list" model="ir.ui.view">
+        <field name="name">school.guardian.link.list</field>
+        <field name="model">school.guardian.link</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="partner_id"/>
+                <field name="relationship"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+                <field name="academic_access"/>
+                <field name="financial_access"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_guardian_link_form" model="ir.ui.view">
+        <field name="name">school.guardian.link.form</field>
+        <field name="model">school.guardian.link</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="id"/>
+                            <field name="partner_id" readonly="id"/>
+                            <field name="relationship"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                        </group>
+                    </group>
+                    <separator string="Parent portal permissions"/>
+                    <p>These permissions are for the future portal. They do not create a portal account.</p>
+                    <group>
+                        <field name="academic_access"/>
+                        <field name="financial_access"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_guardian_link_search" model="ir.ui.view">
+        <field name="name">school.guardian.link.search</field>
+        <field name="model">school.guardian.link</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="partner_id"/>
+                <field name="relationship"/>
+                <group>
+                    <filter name="by_partner_id" string="Guardian" context="{'group_by':'partner_id'}"/>
+                    <filter name="by_student_id" string="Student" context="{'group_by':'student_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_guardian_link" model="ir.actions.act_window">
+        <field name="name">Guardians</field>
+        <field name="res_model">school.guardian.link</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_enrollment_list" model="ir.ui.view">
+        <field name="name">school.enrollment.list</field>
+        <field name="model">school.enrollment</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="student_id"/>
+                <field name="year_id"/>
+                <field name="grade_id"/>
+                <field name="section_id"/>
+                <field name="roll_no"/>
+                <field name="billing_partner_id"/>
+                <field name="state" widget="badge" decoration-success="state=='active'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_enrollment_form" model="ir.ui.view">
+        <field name="name">school.enrollment.form</field>
+        <field name="model">school.enrollment</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_transfer" string="Transfer section" type="object" class="btn-primary" groups="all_in_one_school_management.group_registrar" invisible="state!='active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="student_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="year_id"/>
+                            <field name="grade_id"/>
+                            <field name="section_id"/>
+                            <field name="roll_no"/>
+                        </group>
+                        <group>
+                            <field name="billing_partner_id"/>
+                            <field name="application_id"/>
+                            <field name="previous_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <separator string="Placement timeline"/>
+                    <field name="placement_ids">
+                        <list>
+                            <field name="year_id"/>
+                            <field name="section_id"/>
+                            <field name="roll_no"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_enrollment_search" model="ir.ui.view">
+        <field name="name">school.enrollment.search</field>
+        <field name="model">school.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="year_id"/>
+                <field name="grade_id"/>
+                <field name="section_id"/>
+                <field name="billing_partner_id"/>
+                <field name="state"/>
+                <field name="student_id" string="Guardian" filter_domain="[('student_id.guardian_ids.partner_id.name','ilike',self)]"/>
+                <group>
+                    <filter name="by_year_id" string="Year" context="{'group_by':'year_id'}"/>
+                    <filter name="by_grade_id" string="Grade" context="{'group_by':'grade_id'}"/>
+                    <filter name="by_section_id" string="Section" context="{'group_by':'section_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_enrollment" model="ir.actions.act_window">
+        <field name="name">Enrollments</field>
+        <field name="res_model">school.enrollment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_decision_list" model="ir.ui.view">
+        <field name="name">school.decision.list</field>
+        <field name="model">school.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="decided_at"/>
+                <field name="application_id"/>
+                <field name="action"/>
+                <field name="actor_id"/>
+                <field name="previous_state"/>
+                <field name="new_state"/>
+                <field name="reason"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_decision_form" model="ir.ui.view">
+        <field name="name">school.decision.form</field>
+        <field name="model">school.decision</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="application_id"/>
+                        <field name="enrollment_id"/>
+                        <field name="action"/>
+                        <field name="actor_id"/>
+                        <field name="decided_at"/>
+                        <field name="previous_state"/>
+                        <field name="new_state"/>
+                        <field name="reason"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_decision_search" model="ir.ui.view">
+        <field name="name">school.decision.search</field>
+        <field name="model">school.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="application_id"/>
+                <field name="actor_id"/>
+                <field name="action"/>
+                <group>
+                    <filter name="by_action" string="Action" context="{'group_by':'action'}"/>
+                    <filter name="by_actor_id" string="Staff member" context="{'group_by':'actor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_decision" model="ir.actions.act_window">
+        <field name="name">Decision log</field>
+        <field name="res_model">school.decision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

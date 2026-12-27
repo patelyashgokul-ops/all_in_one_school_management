@@ -1,0 +1,9 @@
+<odoo>
+    <record id="action_setup_checklist" model="ir.actions.client">
+        <field name="name">School setup</field>
+        <field name="tag">all_in_one_school_management.setup</field>
+        <field name="path">school-setup</field>
+    </record>
+    <menuitem id="menu_setup_checklist" name="School setup" parent="all_in_one_school_management.menu_setup"
+              action="action_setup_checklist" groups="all_in_one_school_management.group_manager" sequence="2"/>
+</odoo>

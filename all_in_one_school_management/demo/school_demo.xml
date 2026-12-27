@@ -1,0 +1,64 @@
+<odoo noupdate="1">
+    <!-- Only demo databases get the example school-specific application series. -->
+    <record id="demo_app_number" model="ir.sequence">
+        <field name="name">Green Valley demo applications</field>
+        <field name="code">school.application</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="prefix">APP-</field>
+        <field name="padding">4</field>
+        <field name="number_next">42</field>
+    </record>
+    <record id="guardian_raj" model="res.partner">
+        <field name="name">Raj Patel (Demo)</field>
+        <field name="email">raj.patel@example.invalid</field>
+    </record>
+    <record id="kind_age" model="school.document.kind">
+        <field name="name">Demo age proof</field>
+    </record>
+    <record id="year_25" model="school.year">
+        <field name="name">2025-26</field>
+        <field name="date_start">2025-06-01</field>
+        <field name="date_end">2026-05-31</field>
+        <field name="state">open</field>
+        <field name="required_kind_ids" eval="[(4,ref('kind_age'))]"/>
+    </record>
+    <record id="year_26" model="school.year">
+        <field name="name">2026-27</field>
+        <field name="date_start">2026-06-01</field>
+        <field name="date_end">2027-05-31</field>
+    </record>
+    <record id="grade8" model="school.grade">
+        <field name="name">Grade 8</field><field name="sequence">8</field>
+    </record>
+    <record id="grade7" model="school.grade">
+        <field name="name">Grade 7</field><field name="sequence">7</field>
+        <field name="next_grade_id" ref="grade8"/>
+    </record>
+    <record id="section_a" model="school.section">
+        <field name="name">A</field><field name="year_id" ref="year_25"/>
+        <field name="grade_id" ref="grade7"/><field name="capacity">40</field>
+    </record>
+    <record id="section_b" model="school.section">
+        <field name="name">B</field><field name="year_id" ref="year_25"/>
+        <field name="grade_id" ref="grade7"/><field name="capacity">40</field>
+    </record>
+    <record id="section_next" model="school.section">
+        <field name="name">B</field><field name="year_id" ref="year_26"/>
+        <field name="grade_id" ref="grade8"/><field name="capacity">40</field>
+    </record>
+    <record id="aarav" model="school.application">
+        <field name="applicant_name">Aarav Patel</field>
+        <field name="birth_date">2013-07-18</field>
+        <field name="guardian_partner_id" ref="guardian_raj"/>
+        <field name="billing_partner_id" ref="guardian_raj"/>
+        <field name="target_section_id" ref="section_a"/>
+        <field name="requested_roll">24</field>
+        <field name="start_date">2025-06-02</field>
+    </record>
+    <record id="aarav_doc" model="school.application.document">
+        <field name="application_id" ref="aarav"/>
+        <field name="kind_id" ref="kind_age"/>
+        <field name="filename">fictional-proof.txt</field>
+        <field name="file_data">U2FtcGxlIG9ubHk=</field>
+    </record>
+</odoo>
