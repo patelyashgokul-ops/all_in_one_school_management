@@ -1,6 +1,6 @@
 {'name': 'School Management System',
  'version': '20.0.2.0.0',
- 'author': 'Smart School Project',
+ 'author': 'Golok Technology',
  'category': 'Education',
  'summary': 'Admissions, attendance, fees, exams, buses, parent portal and year-end promotion',
  'license': 'OPL-1',
